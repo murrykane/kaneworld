@@ -7,7 +7,8 @@ services:
     restart: unless-stopped
     volumes:
       - /home/murry/containers/firefly-prod-1/upload:/var/www/html/storage/upload
-    # DB_* values (DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD) point at postgres-prod-1
+    # Database: mariadb-prod-1 on docker-ceph. Set DB_CONNECTION=mysql, DB_HOST, DB_PORT=3306,
+    # DB_DATABASE, DB_USERNAME and DB_PASSWORD in .env (database and user created by hand on the server).
     env_file: /opt/repos/kaneworld/firefly-prod-1/.env
     networks:
       - proxy

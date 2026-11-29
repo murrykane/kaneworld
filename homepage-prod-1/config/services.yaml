@@ -852,16 +852,16 @@
         statusStyle: "basic"
         hideErrors: true
 #
-    - Infisical-Dev-1:
-        icon: infisical.png # icons found here https://github.com/walkxcode/dashboard-icons
-        href: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
-        description: Infisical Dev 1
-        siteMonitor: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
-        ping: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
-        statusStyle: "basic"
-        hideErrors: true
-        server: docker-docker-dev
-        container: infisical-dev-1
+    # - Infisical-Dev-1:
+    #     icon: infisical.png # icons found here https://github.com/walkxcode/dashboard-icons
+    #     href: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
+    #     description: Infisical Dev 1
+    #     siteMonitor: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
+    #     ping: "{{HOMEPAGE_VAR_INFISICAL_DEV_URL}}"
+    #     statusStyle: "basic"
+    #     hideErrors: true
+    #     server: docker-docker-dev
+    #     container: infisical-dev-1
 #
     - Infisical-Prod-1:
         icon: infisical.png # icons found here https://github.com/walkxcode/dashboard-icons
@@ -874,16 +874,16 @@
         server: cyborg-docker
         container: infisical-prod-1
 #
-    - Actual-dev-1:
-        icon: actual-budget.svg
-        href: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
-        description: Actual Dev 1
-        siteMonitor: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
-        ping: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
-        statusStyle: "basic"
-        hideErrors: true
-        server: docker-docker-dev
-        container: actual-dev-1
+    # - Actual-dev-1:
+    #     icon: actual-budget.svg
+    #     href: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
+    #     description: Actual Dev 1
+    #     siteMonitor: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
+    #     ping: "{{HOMEPAGE_VAR_ACTUAL_DEV_URL}}"
+    #     statusStyle: "basic"
+    #     hideErrors: true
+    #     server: docker-docker-dev
+    #     container: actual-dev-1
 #
     - FreshRSS-prod-1:
         icon: freshrss.png # icons found here https://github.com/walkxcode/dashboard-icons
@@ -909,6 +909,28 @@
         hideErrors: true
         server: mkserver-docker
         container: rsshub-prod-1
+#
+    - FireFly-prod-1:
+        icon: firefly.png # icons found here https://github.com/walkxcode/dashboard-icons
+        href: "{{HOMEPAGE_VAR_FIREFLY_URL}}"
+        description: FireFly III 
+        siteMonitor: "{{HOMEPAGE_VAR_FIREFLY_URL}}"
+        ping: "{{HOMEPAGE_VAR_FIREFLY_URL}}"
+        statusStyle: "basic"
+        hideErrors: true
+        widget:
+            type: firefly
+            url: "{{HOMEPAGE_VAR_FIREFLY_URL}}"
+            key: "{{HOMEPAGE_VAR_FIREFLY_KEY}}"
+#
+    - FireFlyImport-prod-1:
+        icon: firefly.png # icons found here https://github.com/walkxcode/dashboard-icons
+        href: "{{HOMEPAGE_VAR_FIREFLY_IMPORT_URL}}"
+        description: FireFly III Importer
+        siteMonitor: "{{HOMEPAGE_VAR_FIREFLY_IMPORT_URL}}"
+        ping: "{{HOMEPAGE_VAR_FIREFLY_IMPORT_URL}}"
+        statusStyle: "basic"
+        hideErrors: true
 #
 - Utilities:
 #
@@ -979,18 +1001,18 @@
         statusStyle: "basic"
         hideErrors: true
 #
-    - Wallos:
-        icon: wallos.png
-        href: "{{HOMEPAGE_VAR_WALLOS_URL}}"
-        description: Wallos Budget Tracking
-        siteMonitor: "{{HOMEPAGE_VAR_WALLOS_URL}}"
-        ping: "{{HOMEPAGE_VAR_WALLOS_URL}}"
-        statusStyle: "basic"
-        hideErrors: true
-        widget:
-            type: wallos
-            url: "{{HOMEPAGE_VAR_WALLOS_URL}}"
-            key: "{{HOMEPAGE_VAR_WALLOS_API_KEY}}"
+    # - Wallos:
+    #     icon: wallos.png
+    #     href: "{{HOMEPAGE_VAR_WALLOS_URL}}"
+    #     description: Wallos Budget Tracking
+    #     siteMonitor: "{{HOMEPAGE_VAR_WALLOS_URL}}"
+    #     ping: "{{HOMEPAGE_VAR_WALLOS_URL}}"
+    #     statusStyle: "basic"
+    #     hideErrors: true
+    #     widget:
+    #         type: wallos
+    #         url: "{{HOMEPAGE_VAR_WALLOS_URL}}"
+    #         key: "{{HOMEPAGE_VAR_WALLOS_API_KEY}}"
 #
     - Navidrome:
         icon: navidrome.png # icons found here https://github.com/walkxcode/dashboard-icons
