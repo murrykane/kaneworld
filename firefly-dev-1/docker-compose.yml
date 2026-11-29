@@ -11,8 +11,8 @@ services:
     networks:
       - proxy
       - firefly 
-    ports:
-      - 83:8080
+    # ports:
+    #   - 83:8080
     depends_on:
       - db
     labels:
@@ -36,7 +36,8 @@ services:
     networks:
       - firefly
     volumes:
-      - /home/murry/containers/firefly-dev-1/db:/var/lib/postgresql 
+      #- /home/murry/containers/firefly-dev-1/db:/var/lib/postgresql 
+      - /home/murry/containers/firefly-dev-1/db/data:/var/lib/postgresql/data
   cron:
     #
     # To make this work, set STATIC_CRON_TOKEN in your .env file or as an environment variable
