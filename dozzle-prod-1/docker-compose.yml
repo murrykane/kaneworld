@@ -16,7 +16,6 @@ services:
       - "8082:8080"
     networks:
       - proxy
-      - paperless
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.${TRAEFIK_DOZ}.entrypoints=${TRAEFIK_PROTOCOL_HTTP}"
@@ -37,6 +36,5 @@ services:
       - "traefik.http.routers.${TRAEFIK_DOZ}-outpost.priority=500"
       - "traefik.http.routers.${TRAEFIK_DOZ}-outpost.service=mkserver-outpost-service@docker"
 networks:
-  paperless:
   proxy:
     external: true
