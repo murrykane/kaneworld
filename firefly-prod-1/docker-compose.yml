@@ -1,0 +1,87 @@
+services:
+  app:
+    image: fireflyiii/core:latest
+    hostname: app
+    container_name: firefly-prod-1
+    stop_signal: SIGINT
+    restart: unless-stopped
+    volumes:
+      - /home/murry/containers/firefly-prod-1/upload:/var/www/html/storage/upload
+    # DB_* values (DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD) point at postgres-prod-1
+    env_file: /opt/repos/kaneworld/firefly-prod-1/.env
+    networks:
+      - proxy
+      - firefly
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.entrypoints=${TRAEFIK_PROTOCOL_HTTP}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.rule=Host(`${TRAEFIK_DOMAIN}`)"
+      - "traefik.http.middlewares.${TRAEFIK_ROUTER_NAME}-https-redirect.redirectscheme.scheme=${TRAEFIK_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.middlewares=${TRAEFIK_ROUTER_NAME}-https-redirect"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.entrypoints=${TRAEFIK_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.rule=Host(`${TRAEFIK_DOMAIN}`)"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.tls=true"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.service=${TRAEFIK_ROUTER_NAME}"
+      - "traefik.http.services.${TRAEFIK_ROUTER_NAME}.loadbalancer.server.port=${TRAEFIK_PORT}"
+      - "traefik.docker.network=${TRAEFIK_NETWORK}"
+
+  cron:
+    #
+    # Requires STATIC_CRON_TOKEN in .env, *exactly* 32 characters (same value Firefly III uses).
+    #
+    image: alpine
+    restart: always
+    container_name: firefly-prod-cron
+    env_file: /opt/repos/kaneworld/firefly-prod-1/.env
+    init: true
+    command: ["sh", "-c", "apk add tzdata && \
+      (ln -s /usr/share/zoneinfo/$$TZ /etc/localtime || true) && \
+      echo \"0 3 * * * wget -qO- http://app:8080/api/v1/cron/$$STATIC_CRON_TOKEN;echo\" \
+      | crontab - && \
+      exec crond -f -L /dev/stdout"]
+    networks:
+      - firefly
+    depends_on:
+      - app
+
+  importer:
+    # Start order on first deploy: bring up app, register, create a Personal Access Token
+    # (Options > Profile > OAuth), put it in .env as FIREFLY_IMPORTER_TOKEN, then redeploy.
+    image: fireflyiii/data-importer:latest
+    hostname: importer
+    container_name: firefly-prod-importer
+    restart: unless-stopped
+    networks:
+      - firefly
+      - proxy
+    depends_on:
+      - app
+    environment:
+      # Internal URL the importer uses to talk to Firefly III
+      - FIREFLY_III_URL=http://app:8080
+      # Public URL of Firefly III, used for links back from the importer
+      - VANITY_URL=https://${TRAEFIK_DOMAIN}
+      - FIREFLY_III_ACCESS_TOKEN=${FIREFLY_IMPORTER_TOKEN}
+      - TRUSTED_PROXIES=**
+      - TZ=America/Los_Angeles
+      # Optional aggregator credentials if you use SimpleFIN or Lunch Flow:
+      # - SIMPLEFIN_TOKEN=${SIMPLEFIN_TOKEN}
+      # - LUNCH_FLOW_API_KEY=${LUNCH_FLOW_API_KEY}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}.entrypoints=${TRAEFIK_IMPORT_PROTOCOL_HTTP}"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}.rule=Host(`${TRAEFIK_IMPORT_DOMAIN}`)"
+      - "traefik.http.middlewares.${TRAEFIK_IMPORT_ROUTER_NAME}-https-redirect.redirectscheme.scheme=${TRAEFIK_IMPORT_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}.middlewares=${TRAEFIK_IMPORT_ROUTER_NAME}-https-redirect"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}-secure.entrypoints=${TRAEFIK_IMPORT_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}-secure.rule=Host(`${TRAEFIK_IMPORT_DOMAIN}`)"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}-secure.tls=true"
+      - "traefik.http.routers.${TRAEFIK_IMPORT_ROUTER_NAME}-secure.service=${TRAEFIK_IMPORT_ROUTER_NAME}"
+      - "traefik.http.services.${TRAEFIK_IMPORT_ROUTER_NAME}.loadbalancer.server.port=${TRAEFIK_IMPORT_PORT}"
+      - "traefik.docker.network=${TRAEFIK_IMPORT_NETWORK}"
+
+networks:
+  firefly:
+    driver: bridge
+  proxy:
+    external: true
