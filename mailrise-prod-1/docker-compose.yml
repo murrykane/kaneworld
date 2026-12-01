@@ -1,4 +1,4 @@
-services: 
+services:
   mailrise-prod-1:
     image: yoryan/mailrise
     container_name: mailrise-prod-1
@@ -6,7 +6,19 @@ services:
     ports:
       - '8025:8025'
     environment:
-      - TZ 'America/Los_Angeles'
+      - TZ=America/Los_Angeles
     volumes:
       - /home/murry/containers/mailrise-prod-1/config/mailrise.conf:/etc/mailrise.conf
-      #- /opt/repos/kaneworld/mailrise-prod-1/config/mailrise.conf:/etc/mailrise.conf
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import socket,sys
+          s=socket.create_connection(("127.0.0.1",8025),timeout=3)
+          sys.exit(0 if s.recv(64).startswith(b"220") else 1)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
