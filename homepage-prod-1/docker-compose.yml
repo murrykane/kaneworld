@@ -15,7 +15,8 @@ services:
     volumes:
       - /home/murry/containers/homepage-prod-1/config:/app/config # Make sure your local config directory exists
       - /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations
-      - /opt/repos/homelab/certs:/app/config/certs    # to get certs from the github repo pushed to local disk  
+      - /opt/repos/kaneworld/certs:/app/config/certs   # to get certs from the github repo pushed to local disk
+      #- /opt/repos/homelab/certs:/app/config/certs    # to get certs from the github repo pushed to local disk  
     networks:
       proxy:
     labels:

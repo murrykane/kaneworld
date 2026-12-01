@@ -17,7 +17,8 @@ services:
     volumes:
       - /home/murry/containers/kuma-prod-1/data:/app/data
       - /var/run/docker.sock:/var/run/docker.sock
-      - /opt/repos/homelab/certs:/app/data/docker-tls    # to get certs from the github repo pushed to local disk  
+      - /opt/repos/kaneworld/certs:/app/data/docker-tls   # get from new repo
+      #- /opt/repos/homelab/certs:/app/data/docker-tls    # to get certs from the github repo pushed to local disk  
       #- /home/murry/containers/traefik/data:/app/data/docker-tls  # get this LetsEncrypt TLS keys for KaneWorld.Org....
       #- /home/murry/containers/kuma/data/docker-tls:/app/data/docker-tls
     restart: unless-stopped

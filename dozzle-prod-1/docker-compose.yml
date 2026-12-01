@@ -11,7 +11,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /home/murry/containers/dozzle-prod-1/data:/data
-      - /opt/repos/homelab/certs:/certs
+      - /opt/repos/kaneworld/certs:/certs   # get from new repo
+      #- /opt/repos/homelab/certs:/certs
     ports:
       - "8082:8080"
     networks:
