@@ -33,7 +33,9 @@ entryPoints:
 
   metrics:
     address: ":8899"
-        
+
+ping: {}
+         
 serversTransport:
   insecureSkipVerify: true
 providers:
