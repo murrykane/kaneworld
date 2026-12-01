@@ -17,7 +17,7 @@ services:
       - "traefik.http.routers.nextcloud.entrypoints=http"
       - "traefik.http.routers.nextcloud.rule=Host(`nextcloud.local.kaneworld.org`)"
       - "traefik.http.middlewares.nextcloud-https-redirect.redirectscheme.scheme=https"
-      - "traefik.http.routers.nextcloud.middlewares=nextcloud-https-redirect"
+      - "traefik.http.routers.nextcloud.middlewares=nextcloud-https-redirect"f
       - "traefik.http.routers.nextcloud-secure.entrypoints=https"
       - "traefik.http.routers.nextcloud-secure.rule=Host(`nextcloud.local.kaneworld.org`)"
       - "traefik.http.routers.nextcloud-secure.tls=true"
@@ -36,6 +36,12 @@ services:
       - "traefik.http.routers.nextcloud-secure.middlewares=nextcloud-https-headers"
     networks:
       proxy:
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/status.php | grep -q '\"installed\":true' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
 
   # nextcloud-db:
   #   image: mariadb
