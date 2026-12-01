@@ -2,6 +2,12 @@ services:
   dozzle:
     image: amir20/dozzle:latest
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/dozzle", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     container_name: dozzle-prod-1
     env_file: 
       - /opt/repos/kaneworld/dozzle-prod-1/.env
