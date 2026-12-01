@@ -33,6 +33,8 @@ entryPoints:
         - "172.16.0.0/12"
   metrics:
     address: ":8899"
+
+ping: {}
         
 serversTransport:
   insecureSkipVerify: true
