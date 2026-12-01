@@ -11,6 +11,12 @@ services:
     volumes:
       - /home/murry/containers/grafana-monitoring-prod-1/grafana:/var/lib/grafana
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     environment:
       TZ: America/Los_Angeles
       GF_SERVER_DOMAIN: kane.mk
@@ -56,6 +62,12 @@ services:
     container_name: influxdb-prod-1
     image: influxdb:latest
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     ports:
       - 8086:8086
       - 8089:8089/udp
@@ -91,6 +103,12 @@ services:
     image: prom/prometheus
     container_name: prometheus-prod-1
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9090/-/ready || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     environment:
       - TZ=America/Los_Angeles
       - KUMA_USERNAME=${KUMA_USERNAME}
@@ -147,6 +165,12 @@ services:
 
   alertmanager-prod-1:
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9093/-/ready || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     container_name: alertmanager-prod-1
     # environment:
     #   - TZ=America/Los_Angeles
@@ -212,6 +236,16 @@ services:
     image: prompve/prometheus-pve-exporter
     container_name: pve-exporter-prod-1
     restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9221/metrics', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     environment:
       - TZ=America/Los_Angeles
     ports:
