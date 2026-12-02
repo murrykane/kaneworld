@@ -29,25 +29,26 @@ services:
       SEMAPHORE_LDAP_PASSWORD: ${SEMAPHORE_LDAP_PASSWORD}
       SEMAPHORE_LDAP_DN_SEARCH: ${SEMAPHORE_LDAP_DN_SEARCH}
       SEMAPHORE_LDAP_SEARCH_FILTER: "(\u0026(uid=%s)(memberOf=cn=ipausers,cn=groups,cn=accounts,dc=local,dc=example,dc=com))"
-      SEMAPHORE_WEB_ROOT: /
+      SEMAPHORE_WEB_ROOT: 'https://${TRAEFIK_DOMAIN}'
+      SEMAPHORE_SCHEDULE_TIMEZONE: 'America/Los_Angeles'
       TZ: America/Los_Angeles
     networks:
        proxy:
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.semaphore-prod-1.entrypoints=http"
-      - "traefik.http.routers.semaphore-prod-1.rule=Host(`semaphore-prod-1.local.kaneworld.org`)"
-      - "traefik.http.middlewares.semaphore-prod-1-https-redirect.redirectscheme.scheme=https"
-      - "traefik.http.routers.semaphore-prod-1.middlewares=semaphore-prod-1-https-redirect"
-      - "traefik.http.routers.semaphore-prod-1-secure.entrypoints=https"
-      - "traefik.http.routers.semaphore-prod-1-secure.rule=Host(`semaphore-prod-1.local.kaneworld.org`)"
-      - "traefik.http.routers.semaphore-prod-1-secure.tls=true"
-      - "traefik.http.routers.semaphore-prod-1-secure.service=semaphore-prod-1"
-      - "traefik.http.services.semaphore-prod-1.loadbalancer.server.port=3000"
-      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.entrypoints=${TRAEFIK_PROTOCOL_HTTP}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.rule=Host(`${TRAEFIK_DOMAIN}`)"
+      - "traefik.http.middlewares.${TRAEFIK_ROUTER_NAME}-${TRAEFIK_PROTOCOL_HTTPS}-redirect.redirectscheme.scheme=${TRAEFIK_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}.middlewares=${TRAEFIK_ROUTER_NAME}-https-redirect"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.entrypoints=${TRAEFIK_PROTOCOL_HTTPS}"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.rule=Host(`${TRAEFIK_DOMAIN}`)"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.tls=true"
+      - "traefik.http.routers.${TRAEFIK_ROUTER_NAME}-secure.service=${TRAEFIK_ROUTER_NAME}"
+      - "traefik.http.services.${TRAEFIK_ROUTER_NAME}.loadbalancer.server.port=${TRAEFIK_PORT}"
+      - "traefik.docker.network=${TRAEFIK_NETWORK}"
       # Unauthenticated API-only route for Homepage widget
       - "traefik.http.routers.semaphore-api.rule=Host(`semaphore-api.local.kaneworld.org`) && PathPrefix(`/api`)"
-      - "traefik.http.routers.semaphore-api.entrypoints=https"
+      - "traefik.http.routers.semaphore-api.entrypoints=${TRAEFIK_PROTOCOL_HTTPS}"
       - "traefik.http.routers.semaphore-api.service=api@internal"
       - "traefik.http.routers.semaphore-api.tls.certresolver=cloudflare"
     volumes:
