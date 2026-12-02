@@ -1,6 +1,12 @@
 services:
   semaphore-prod-1:
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
     container_name: semaphore-prod-1
     ports:
       - 3000:3000
@@ -31,7 +37,10 @@ services:
       SEMAPHORE_LDAP_SEARCH_FILTER: "(\u0026(uid=%s)(memberOf=cn=ipausers,cn=groups,cn=accounts,dc=local,dc=example,dc=com))"
       SEMAPHORE_WEB_ROOT: 'https://${TRAEFIK_DOMAIN}'
       SEMAPHORE_SCHEDULE_TIMEZONE: 'America/Los_Angeles'
-      TZ: America/Los_Angeles
+      #SEMAPHORE_GOTIFY_ALERT: true
+      #SEMAPHORE_GOTIFY_URL: 
+      #SEMAPHORE_GOTIFY_TOKEN:
+      #TZ: America/Los_Angeles
     networks:
        proxy:
     labels:
