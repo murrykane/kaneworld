@@ -157,6 +157,17 @@ http:
       tls: {}
       service: slzb-06
 
+    slzb-mr4u:
+      entryPoints:
+        - "https"
+      rule: "Host(`slzb-mr4u.local.kaneworld.org`)"
+      middlewares:
+        - default-headers
+        - https-redirectscheme
+        - arr-auth
+      tls: {}
+      service: slzb-mr4u
+
     mini:
       entryPoints:
         - "https"
@@ -412,6 +423,12 @@ http:
       loadBalancer:
         servers:
           - url: "http://slzb-06.kane.mk:80"
+        passHostHeader: true
+
+    slzb-mr4u:
+      loadBalancer:
+        servers:
+          - url: "http://slzb-mr4u.kane.mk:80"
         passHostHeader: true
 
     mini:
