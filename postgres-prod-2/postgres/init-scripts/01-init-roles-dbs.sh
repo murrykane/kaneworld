@@ -14,7 +14,7 @@
 
   # app:connection_limit   -- verify limits against prod-1:
   #   SELECT rolname, rolconnlimit FROM pg_roles WHERE rolcanlogin;
-  APPS="linkwarden:20 dockhand:10 scanopy:10 paperless:10 semaphore:10 authentik:30 infisical:20"
+  APPS="linkwarden:20 dockhand:20 scanopy:30 paperless:60 semaphore:30 authentik:40 infisical:20"
 
   for entry in $APPS; do
     app="${entry%%:*}"
