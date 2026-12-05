@@ -938,11 +938,17 @@
         icon: https://i.ytimg.com/vi/Cy9o193Lk5s/maxresdefault.jpg
         href: "{{HOMEPAGE_VAR_SLZB06_URL}}"
         description: Zigbee SLZB-06 Controller
-        #siteMonitor: "{{HOMEPAGE_VAR_SLZB06_API_URL}}"
         ping: "{{HOMEPAGE_VAR_SLZB06_PING_ADDR}}"
         statusStyle: "basic"
         hideErrors: true
-
+#
+    - SLZB-MR4U:
+        icon: https://i.ytimg.com/vi/Cy9o193Lk5s/maxresdefault.jpg
+        href: "{{HOMEPAGE_VAR_SLZBMR4U_URL}}"
+        description: Zigbee SLZB-MR4U Controller
+        ping: "{{HOMEPAGE_VAR_SLZBMR4U_PING_ADDR}}"
+        statusStyle: "basic"
+        hideErrors: true
 #
     - Paperless:
         icon: paperless.png # icons found here https://github.com/walkxcode/dashboard-icons
