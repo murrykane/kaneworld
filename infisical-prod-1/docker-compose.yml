@@ -4,6 +4,12 @@ services:
   backend:
     container_name: infisical-prod-1
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     depends_on:
       redis:
         condition: service_started
@@ -34,6 +40,12 @@ services:
     container_name: infisical-prod-redis
     env_file: /opt/repos/kaneworld/infisical-prod-1/.env
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping 2>/dev/null | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     environment:
       #- ALLOW_EMPTY_PASSWORD=yes
       - REDIS_PASSWORD=${REDIS_PASSWORD}
