@@ -6,8 +6,8 @@ name: Deploy changed stacks via n8n (V2)
 # To switch over: uncomment the push trigger below AND disable the original workflow in the Actions tab.
 
 on:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       stacks:
