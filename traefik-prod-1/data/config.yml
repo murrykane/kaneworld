@@ -584,7 +584,7 @@ http:
         customFrameOptionsValue: SAMEORIGIN
         customRequestHeaders:
           X-Forwarded-Proto: https
-          X-Forwarded-For: ""
+          #X-Forwarded-For: ""    #MBK Now that we have trusted IPs set in traefik.yml this is not needed and was causing issues with hassio auth
 
     auth-headers:
       headers:
