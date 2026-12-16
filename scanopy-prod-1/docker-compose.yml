@@ -35,6 +35,7 @@ services:
       SCANOPY_PUBLIC_URL: ${SCANOPY_PUBLIC_URL:-http://localhost:60072}
       SCANOPY_INTEGRATED_DAEMON_URL: http://host.docker.internal:60073
       SCANOPY_USE_SECURE_SESSION_COOKIES: ${SCANOPY_USE_SECURE_SESSION_COOKIES:-false}
+      SCANOPY_CLIENT_IP_SOURCE: ${SCANOPY_CLIENT_IP_SOURCE:-RightmostXForwardedFor}
       # SCANOPY_OIDC_PROVIDERS: >-
       #   [{
       #     name="Authentik",
