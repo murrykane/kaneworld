@@ -15,13 +15,13 @@ services:
       - TZ=America/Los_Angeles
       - DB_CONNECTION=sqlite
       - APP_KEY=${APP_KEY}
-      - SPEEDTEST_SCHEDULE='*/15 * * * *'
+      - SPEEDTEST_SCHEDULE=${SPEEDTEST_SCHEDULE:-'*/15 * * * *'}
       #- SPEEDTEST_SCHEDULE='*/30 * * * *'
       #- SPEEDTEST_SCHEDULE='*/5 * * * *'
       #- SPEEDTEST_EXTERNAL_IP_URL=https://api.ipify.org/
-      - SPEEDTEST_EXTERNAL_IP_URL=https://ifconfig.me
+      - SPEEDTEST_EXTERNAL_IP_URL=${SPEEDTEST_EXTERNAL_IP_URL:-https://ifconfig.me}
       - DISPLAY_TIMEZONE=America/Los_Angeles
-      - SPEEDTEST_SERVERS=9436,67659,1783,62680,64119
+      - SPEEDTEST_SERVERS=${SPEEDTEST_SERVERS:-3081,7977,1783}
       - APP_URL=https://speedtest.local.kaneworld.org
       #- APP_TIMEZONE=America/Los_Angeles
       # - DB_HOST= #optional
