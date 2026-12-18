@@ -10,6 +10,9 @@ My Current Lab extracted from Scanopy and added with Mermaid flowchart TD below:
 08/05/2026 - Added gitleaks to all checkins to code base
 11/21/2026 - Added new N8N call for CI/CD deployments
 
+![Kaneworld Environment](KaneLab.png)
+
+<!-- 
 ```mermaid
 flowchart LR
     subgraph sub_e36270d3["192.168.1.0/24 - 192.168.1.0/24"]
@@ -214,4 +217,4 @@ flowchart LR
     n_302cf940 -.->|Docker on scanopy-daemon| n_6d9c2f11
     n_302cf940 -.->|Docker on scanopy-daemon| n_d22d4980
     n_302cf940 -.->|Docker on scanopy-daemon| n_1ea0edb8
-```
+``` -->
