@@ -1,6 +1,7 @@
 ---
 name: infisical-prod-1
 working_dir: infisical-prod-1
+context: docker-cyborg
 compose_files:
   - docker-compose.yml
 remove_orphans: false
