@@ -1,0 +1,4 @@
+- source: git
+  url: https://github.com/murrykane/kaneworld.git
+  reference: main
+  interval: 15

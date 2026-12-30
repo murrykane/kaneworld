@@ -1,0 +1,33 @@
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.145.1
+    #container_name: doco-cd-dev-1
+    restart: unless-stopped
+    environment:
+      TZ: America/Los_Angeles
+      LOG_LEVEL: info
+      VERSION_CHECK_ENABLED: ${VERSION_CHECK_ENABLED:-true}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
+      SELF_UPDATE_ENABLED: ${SELF_UPDATE_ENABLED:-true}
+      #SCHEDULER_INSTANCE_ID:
+      SELF_UPDATE_STRATEGY: ${SELF_UPDATE_STRATEGY:-auto}
+      #SYNC_WINDOWS
+      #SYNC_WINDOW_FILE 
+      POLL_CONFIG_FILE: /etc/doco-cd/poll.yaml
+      GIT_ACCESS_TOKEN: ${GIT_ACCESS_TOKEN:-}
+      GIT_AUTH_DOMAINS: "${GIT_AUTH_DOMAINS:-- domains: [github.com]}"
+      SECRET_PROVIDER: ${SECRET_PROVIDER:-infisical}
+      SECRET_PROVIDER_SITE_URL: ${SECRET_PROVIDER_SITE_URL:?SITE_URL is not set}
+      SECRET_PROVIDER_CLIENT_ID: ${SECRET_PROVIDER_CLIENT_ID:?CLIENT_ID is not set}
+      SECRET_PROVIDER_CLIENT_SECRET: ${SECRET_PROVIDER_CLIENT_SECRET:?CLIENT_SECRET is not set}
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      #- /home/user/semaphore/containers/kaneworld/doco-cd-prod-1/poll.yaml:/etc/doco-cd/poll.yaml:ro
+      - ./poll.yaml:/etc/doco-cd/poll.yaml:ro
+      - controller-data:/data
+      - /home/semaphore/.docker:/root/.docker:ro
+      - /opt/doco-cd-ssh:/root/.ssh:ro
+
+volumes:
+  controller-data:
