@@ -1,0 +1,21 @@
+---
+name: infisical-prod-1
+working_dir: infisical-prod-1
+compose_files:
+  - docker-compose.yml
+remove_orphans: false
+prune_images: false
+external_secrets_paths:
+  - path: 655bb498-3df9-4411-9528-49b017b8db88:prod:/infisical-prod-1
+    recursive: true
+---
+name: doco-cd-prod-1
+working_dir: doco-cd-prod-1
+compose_files:
+  - docker-compose.yml
+remove_orphans: false
+prune_images: false
+external_secrets_paths:
+  - path: 655bb498-3df9-4411-9528-49b017b8db88:prod:/doco-cd-prod-1
+    recursive: true
+---
