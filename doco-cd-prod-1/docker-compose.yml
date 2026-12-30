@@ -28,6 +28,7 @@ services:
       - controller-data:/data
       - /home/semaphore/.docker:/root/.docker:ro
       - /opt/doco-cd-ssh:/root/.ssh:ro
+      - /opt/repos/kaneworld:/opt/repos/kaneworld:ro
 
 volumes:
   controller-data:
