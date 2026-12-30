@@ -1,6 +1,6 @@
 services:
   doco-cd:
-    image: ghcr.io/kimdre/doco-cd:0.145.1
+    image: ghcr.io/kimdre/doco-cd:${IMAGE_VERSION:-0.145.1}
     #container_name: doco-cd-dev-1
     restart: unless-stopped
     environment:
@@ -9,6 +9,7 @@ services:
       VERSION_CHECK_ENABLED: ${VERSION_CHECK_ENABLED:-true}
       SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
       SELF_UPDATE_ENABLED: ${SELF_UPDATE_ENABLED:-true}
+      IMAGE_VERSION: ${IMAGE_VERSION:-0.145.1}
       #SCHEDULER_INSTANCE_ID:
       SELF_UPDATE_STRATEGY: ${SELF_UPDATE_STRATEGY:-auto}
       #SYNC_WINDOWS
