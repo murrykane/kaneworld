@@ -55,7 +55,7 @@ services:
       - "-c"
       - "huge_pages=try"
       - "-c"
-      - "shared_preload_libraries=pg_stat_statements,vectors,vchord"
+      - "shared_preload_libraries=pg_stat_statements,vchord"
       - "-c"
       - "log_statement=none"
       - "-c"
