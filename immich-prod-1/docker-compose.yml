@@ -3,7 +3,7 @@
 services:
   immich-server:
     container_name: immich_server-prod-1
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:?IMMICH_VERSION is not set}
     # extends:
     #   file: hwaccel.yml
     #   service: ${TRANSCODING_BACKEND:-cpu}
@@ -20,6 +20,7 @@ services:
     volumes:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
+      - /home/murry/containers/immich-prod-1/cache:/cache
     env_file:
       - /opt/repos/kaneworld/immich-prod-1/.env
     ports:
