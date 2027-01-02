@@ -21,7 +21,9 @@ services:
       SECRET_PROVIDER_SITE_URL: ${SECRET_PROVIDER_SITE_URL:?SITE_URL is not set}
       SECRET_PROVIDER_CLIENT_ID: ${SECRET_PROVIDER_CLIENT_ID:?CLIENT_ID is not set}
       SECRET_PROVIDER_CLIENT_SECRET: ${SECRET_PROVIDER_CLIENT_SECRET:?CLIENT_SECRET is not set}
-
+      APPRISE_API_URL: ${APPRISE_API_URL:-https://apprise.local.kaneworld.org/notify}
+      APPRISE_NOTIFY_LEVEL: ${APPRISE_NOTIFY_LEVEL:-success}
+      APPRISE_NOTIFY_URLS: ${APPRISE_NOTIFY_URLS:?NOTIFY_URLS is not set}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       #- /home/user/semaphore/containers/kaneworld/doco-cd-prod-1/poll.yaml:/etc/doco-cd/poll.yaml:ro
